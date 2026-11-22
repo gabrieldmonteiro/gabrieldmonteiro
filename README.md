@@ -87,4 +87,4 @@ Full list at [gabrieldmonteiro.com.br/projects](https://gabrieldmonteiro.com.br/
 
 ## Get in touch
 
-[LinkedIn](https://www.linkedin.com/in/gabrieldmonteiro) · [GitHub](https://www.github.com/gabrieldmonteiro) · [Portfolio](https://gabrieldmonteiro.com.br/)
+[LinkedIn](https://www.linkedin.com/in/gabrieldmonteiro) ·

@@ -26,6 +26,15 @@ try {
     { timeout: 30_000 },
   );
 
+  // Hide fixed/sticky overlays (site header) so they don't cover the first row of cards
+  // when the grid is scrolled into view for the element screenshot.
+  await page.evaluate(() => {
+    for (const el of document.querySelectorAll("body *")) {
+      const pos = getComputedStyle(el).position;
+      if (pos === "fixed" || pos === "sticky") el.style.setProperty("visibility", "hidden", "important");
+    }
+  });
+
   await grid.screenshot({ path: out, type: "jpeg", quality: 90 });
   console.log(`Saved ${out} from ${url}`);
 } finally {

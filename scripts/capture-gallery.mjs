@@ -12,12 +12,6 @@ try {
   // Gallery grid = last div.grid.gap-6 on the page (the skeleton grid is unmounted after loading).
   const grid = page.locator("div.grid.gap-6").last();
   await grid.waitFor({ state: "visible", timeout: 30_000 });
-  // DEBUG: log what the runner actually sees
-  const dbg = await page.evaluate(() => {
-    const g = [...document.querySelectorAll("div.grid.gap-6")].pop();
-    return { cards: g.children.length, titles: [...g.children].map((c) => (c.innerText || "").split("\n")[0]).slice(0, 25) };
-  });
-  console.log("DEBUG cards=" + dbg.cards + " titles=" + JSON.stringify(dbg.titles));
   // Scroll once so lazy-loaded card images get requested, then wait for them.
   await page.evaluate(async () => {
     for (let y = 0; y < document.body.scrollHeight; y += 400) {
